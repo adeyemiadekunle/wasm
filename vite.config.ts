@@ -18,7 +18,7 @@ export default defineConfig({
   },
   // The bundler would move the JavaScript away from its .wasm file.
   optimizeDeps: { exclude: ["@kestrel-code/wasm"] },
-  server: { port: 5199, fs: { allow: [".", localPackage] } },
-  preview: { port: 5199 },
+  server: { port: 3000, fs: { allow: [".", localPackage] } },
+  preview: { port: 3000 },
   build: { target: "es2023", chunkSizeWarningLimit: 1600 },
 });

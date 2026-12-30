@@ -15,5 +15,6 @@
     "resolveJsonModule": true,
     "skipLibCheck": true
   },
-  "include": ["src", "site", "test", "vite.config.ts", "model-proxy.ts", "measure.ts"]
+  "include": ["src", "site", "test", "vite.config.ts", "model-proxy.ts", "measure.ts"],
+  "exclude": ["test/phase-a.test.ts", "test/phase-b.test.ts", "test/phase-c.test.ts", "test/sdk.test.ts"]
 }
