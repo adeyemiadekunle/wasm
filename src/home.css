@@ -378,9 +378,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line);
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
   border-radius: 7px;
   background: var(--surface);
   color: var(--dim);
@@ -1105,6 +1105,12 @@
   .oss-band,
   .release-card {
     border-radius: 14px;
+  }
+  .install-switcher,
+  .studio-tabs,
+  .mode-tabs,
+  .surface-tabs {
+    -webkit-overflow-scrolling: touch;
   }
   .studio-chrome {
     flex-wrap: nowrap;

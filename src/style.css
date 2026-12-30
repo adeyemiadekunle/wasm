@@ -101,6 +101,9 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+body.terminal-expanded {
+  overflow: hidden;
+}
 :root[data-theme="dark"] body {
   letter-spacing: 0.006em;
 }

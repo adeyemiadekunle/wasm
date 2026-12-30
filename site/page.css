@@ -211,7 +211,12 @@ article :not(pre) > code {
 .table {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
+.table::-webkit-scrollbar { height: 6px; }
+.table::-webkit-scrollbar-track { background: transparent; }
+.table::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--line-strong); }
 table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
 :is(th, td) { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { color: var(--text); font-weight: 600; font-size: 13.5px; white-space: nowrap; }

@@ -627,12 +627,18 @@ screen.addEventListener("scroll", () => {
   if (size !== screenSize()) return;
   following = screen.scrollHeight - screen.scrollTop - screen.clientHeight < 40;
 });
-$("expand").addEventListener("click", () => {
+function setTerminalExpanded(expanded: boolean) {
   const container = browserGrid ?? $("terminal");
-  const expanded = container.classList.toggle("expanded");
+  container.classList.toggle("expanded", expanded);
+  document.body.classList.toggle("terminal-expanded", expanded);
   $("expand").textContent = expanded ? "Shrink" : "Expand";
   $("expand").setAttribute("aria-pressed", String(expanded));
   scroll();
+}
+
+$("expand").addEventListener("click", () => {
+  const container = browserGrid ?? $("terminal");
+  setTerminalExpanded(!container.classList.contains("expanded"));
   input.focus({ preventScroll: true });
 });
 
@@ -661,7 +667,12 @@ input.addEventListener("keydown", (event) => {
   }
 });
 addEventListener("keydown", (event) => {
-  if (event.key === "Escape") running?.abort();
+  if (event.key !== "Escape") return;
+  if (running) {
+    running.abort();
+  } else if (!keyDialog.open && (browserGrid ?? $("terminal")).classList.contains("expanded")) {
+    setTerminalExpanded(false);
+  }
 });
 $("terminal").addEventListener("click", (event) => {
   const selecting = getSelection()?.toString();
